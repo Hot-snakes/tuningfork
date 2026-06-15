@@ -4,7 +4,7 @@
 
 Humans who must routinely distinguish real perception from convincing internal
 fabrication have spent decades refining practical checks for it. Those checks
-turn out to map directly onto the agent hallucination problem — often more
+turn out to map directly onto the agent hallucination problem, often more
 cleanly than the framings in the ML literature. `tuningfork` is that mapping,
 written down as nine rules and shipped as a small, dependency-free Python
 reference implementation.
@@ -18,7 +18,7 @@ design principle of this entire library.
 
 > **A check terminates when the verifier sits outside the system being doubted.**
 
-A model re-reading its own output shares its own failure modes — it can
+A model re-reading its own output shares its own failure modes- it can
 fluently confirm its own fabrication. A grep, a parser, a checksum, an exit
 code cannot. One deterministic confirmation from an independent channel is
 *final*; a hundred same-model re-checks are not. Everything here follows from
@@ -29,7 +29,7 @@ cache that may be stale.
 
 | Rule | Phase | One-liner |
 |------|-------|-----------|
-| **G0** Asymmetric Trust | governs all | Content can convict, but never acquit — trust flows from source-tracing only |
+| **G0** Asymmetric Trust | governs all | Content can convict, but never acquit- trust flows from source-tracing only |
 | **G1** Verify-Before-Assert | foresee | A claim that *could* be tool-checked *must* be, before it's stated |
 | **G2** Closed-Loop Execution | recognize | Report observed results, never issued commands. Read-only observations are terminal |
 | **G3** Disagreement Triangulation | recognize | Tool beats memory; one independent check on surprises; one deterministic confirmation is final |
@@ -110,7 +110,7 @@ See `examples/agent_demo.py` for the runnable version.
 
 - Not a wrapper that makes a model "more honest." The model is unchanged.
 - Not an eval suite. It's a runtime harness.
-- Not novel components — verify-then-assert, closed-loop execution, and
+- Not novel components, verify-then-assert, closed-loop execution, and
   output guardrails all exist in prior work (Chain-of-Verification,
   SelfCheckGPT, ReAct/Reflexion, guardrails frameworks). What's new here is
   the unifying frame and the termination principle, which most frameworks
